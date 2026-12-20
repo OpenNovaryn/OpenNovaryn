@@ -76,16 +76,32 @@ def live_checks(browser):
                 });
             }""", arg={"mode":mode,"count":len(CARDS)}, timeout=25000)
             if url == "https://github.com/OpenNovaryn":
-                a = hero.screenshot()
-                page.wait_for_timeout(550)
-                b = hero.screenshot()
-                if a == b:
-                    page.reload(wait_until="domcontentloaded")
-                    hero.wait_for()
-                    a = hero.screenshot()
-                    page.wait_for_timeout(500)
-                    b = hero.screenshot()
-                assert a != b, f"GitHub embedded hero raster did not change: {mode}"
+                clip = hero.bounding_box()
+                assert clip and clip['height'] > 0
+                baseline = page.screenshot(clip=clip, animations='allow')
+                # A frame can land in the deliberately static hold phase.
+                for _ in range(16):
+                    page.wait_for_timeout(930)
+                    if page.screenshot(clip=clip, animations='allow') != baseline:
+                        break
+                else:
+                    raise AssertionError(f"GitHub embedded hero raster did not change: {mode}")
+            if url == "https://github.com/OpenNovaryn":
+                # Inspect each asset from GitHub as an SVG document, not only local copies.
+                sources = page.locator('picture:has(source[srcset*="profile/cards/"]) img').evaluate_all(
+                    "imgs => imgs.map(i => i.currentSrc)"
+                )
+                remote = browser.new_page(color_scheme=mode)
+                for src in sources:
+                    remote.emulate_media(reduced_motion="no-preference")
+                    asset = remote.goto(src)
+                    assert asset and asset.ok and remote.locator("svg").count() == 1, src
+                    assert remote.evaluate("document.getAnimations().length") > 0, src
+                    remote.emulate_media(reduced_motion="reduce")
+                    remote.evaluate("new Promise(resolve => requestAnimationFrame(resolve))")
+                    assert remote.evaluate("document.getAnimations().length") == 0, src
+                remote.close()
+                print(f"Live {mode}: all {len(sources)} served animations respect reduced motion.")
             print(f"Live {mode}: {len(CARDS)} GitHub picture assets render: {url}")
         page.close()
 
