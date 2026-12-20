@@ -7,10 +7,10 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg"><img alt="Toolkit: Python, JavaScript, PowerShell, Git, GitHub, Codex, MCP, SVG" src="profile/cards/stack-dark.svg" width="100%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub activity statistics: Commits 14, PRs 0, Issues 0, Stars 4, Repos 4" src="profile/cards/stats-dark.svg" width="49%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg"><img alt="GitHub activity statistics: Commits 15, PRs 0, Issues 0, Stars 4, Repos 4" src="profile/cards/stats-dark.svg" width="49%"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg"><img alt="Public repository languages by bytes: Python 67%, JavaScript 23%, HTML 4%, PowerShell 3%, Shell 3%" src="profile/cards/languages-dark.svg" width="49%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="GitHub calendar: 19 total contributions, current streak 2 days, longest streak 2 days" src="profile/cards/streak-dark.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg"><img alt="GitHub calendar: 20 total contributions, current streak 2 days, longest streak 2 days" src="profile/cards/streak-dark.svg" width="100%"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg"><img alt="Selected open source projects" src="profile/cards/projects-dark.svg" width="100%"></picture>
 
