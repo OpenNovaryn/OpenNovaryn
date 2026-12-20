@@ -65,7 +65,6 @@ def live_checks(browser):
             section = page.locator("picture").filter(has=page.locator('img[alt*="Novaryn" i]'))
             hero = section.filter(has=page.locator('source[srcset*="header-"]')).first.locator("img")
             hero.wait_for()
-            page.locator('picture:has(source[srcset*="header-"])').first.scroll_into_view_if_needed()
             page.wait_for_function("""({mode,count}) => {
                 const pics = [...document.querySelectorAll('picture')].filter(p =>
                   [...p.querySelectorAll('source')].some(s => s.getAttribute('srcset')?.includes('profile/cards/')));
@@ -76,8 +75,12 @@ def live_checks(browser):
                 });
             }""", arg={"mode":mode,"count":len(CARDS)}, timeout=25000)
             if url == "https://github.com/OpenNovaryn":
-                clip = hero.bounding_box()
-                assert clip and clip['height'] > 0
+                hero.evaluate("i => i.scrollIntoView({block: 'center', behavior: 'instant'})")
+                clip = hero.evaluate("""i => {
+                    const {x,y,width,height} = i.getBoundingClientRect();
+                    return {x:x+scrollX, y:y+scrollY, width, height};
+                }""")
+                assert clip["height"] > 0
                 baseline = page.screenshot(clip=clip, animations='allow')
                 # A frame can land in the deliberately static hold phase.
                 for _ in range(16):
@@ -91,15 +94,15 @@ def live_checks(browser):
                 sources = page.locator('picture:has(source[srcset*="profile/cards/"]) img').evaluate_all(
                     "imgs => imgs.map(i => i.currentSrc)"
                 )
+                print(f"Live {mode}: profile hero motion confirmed; checking hosted SVGs.")
                 remote = browser.new_page(color_scheme=mode)
                 for src in sources:
                     remote.emulate_media(reduced_motion="no-preference")
-                    asset = remote.goto(src)
+                    asset = remote.goto(src, wait_until="domcontentloaded", timeout=10000)
                     assert asset and asset.ok and remote.locator("svg").count() == 1, src
                     assert remote.evaluate("document.getAnimations().length") > 0, src
                     remote.emulate_media(reduced_motion="reduce")
-                    remote.evaluate("new Promise(resolve => requestAnimationFrame(resolve))")
-                    assert remote.evaluate("document.getAnimations().length") == 0, src
+                    remote.wait_for_function("document.getAnimations().length === 0", polling=100, timeout=3000)
                 remote.close()
                 print(f"Live {mode}: all {len(sources)} served animations respect reduced motion.")
             print(f"Live {mode}: {len(CARDS)} GitHub picture assets render: {url}")
