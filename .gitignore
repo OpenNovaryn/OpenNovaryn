@@ -1,0 +1,6 @@
+profile/data/
+node_modules/
+__pycache__/
+output/
+.env
+.env.*

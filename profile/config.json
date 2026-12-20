@@ -1,0 +1,13 @@
+{
+  "username": "OpenNovaryn",
+  "name": "NOVARYN",
+  "studio": "OpenNovaryn AI Studio",
+  "tagline": "Building in public. Thinking beyond limits.",
+  "focus": ["Building open-source tools for developers", "Exploring AI agents and creative interfaces", "Designing local-first security and automation"],
+  "stack": ["Python", "JavaScript", "PowerShell", "Git", "GitHub", "Codex", "MCP", "SVG"],
+  "projects": [
+    {"name":"Codex-Aurora","description":"Animated themes and customization companion for Codex.","language":"JavaScript","tags":"THEMES / CREATIVE TOOLS"},
+    {"name":"AgentGuard","description":"Local-first security auditing for AI agents and MCP.","language":"Python","tags":"SECURITY / AI AGENTS"},
+    {"name":"antigravity-agents-playbook","description":"Agent rules, workflows and MCP configuration examples.","language":"PowerShell","tags":"WORKFLOWS / MCP"}
+  ]
+}
